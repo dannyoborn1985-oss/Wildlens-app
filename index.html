@@ -1,1 +1,282 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WildLens — AI Nature & Wildlife Identifier</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Fraunces -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Fraunces', 'serif'],
+                    },
+                    colors: {
+                        forest: {
+                            50: '#f2f8f5',
+                            100: '#dfede6',
+                            200: '#c0dcd0',
+                            300: '#93c2b0',
+                            400: '#62a38c',
+                            500: '#418670',
+                            600: '#306b59',
+                            700: '#275648',
+                            800: '#21453b',
+                            900: '#1c3a32',
+                            950: '#0f211c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f4f7f5;
+            background-image: radial-gradient(#d1e0d7 0.75px, transparent 0.75px);
+            background-size: 20px 20px;
+            transition: background 0.4s ease, color 0.3s ease;
+        }
+        /* Nature Wallpaper Themes */
+        body.theme-canopy {
+            background-color: #091e14;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 85% 80%, rgba(5, 150, 105, 0.25) 0%, transparent 50%),
+                linear-gradient(135deg, #071910 0%, #0f3322 50%, #082015 100%);
+        }
+        body.theme-redwood {
+            background-color: #1c1411;
+            background-image: 
+                radial-gradient(circle at 80% 15%, rgba(217, 119, 6, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 20% 85%, rgba(120, 53, 15, 0.3) 0%, transparent 50%),
+                linear-gradient(135deg, #17100e 0%, #2b1d17 50%, #141d17 100%);
+        }
+        body.theme-savanna {
+            background-color: #fef6e4;
+            background-image: 
+                radial-gradient(circle at 85% 15%, rgba(245, 158, 11, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 15% 85%, rgba(217, 119, 6, 0.15) 0%, transparent 50%),
+                linear-gradient(135deg, #fffbeb 0%, #fef3c7 55%, #fde68a 100%);
+        }
+        body.theme-alpine {
+            background-color: #0c1e2c;
+            background-image: 
+                radial-gradient(circle at 20% 15%, rgba(56, 189, 248, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 80% 85%, rgba(13, 148, 136, 0.22) 0%, transparent 50%),
+                linear-gradient(135deg, #091722 0%, #102a3d 50%, #0b2229 100%);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #c0dcd0; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #93c2b0; }
 
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .pulse-ring {
+            animation: pulseRing 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulseRing {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.04); }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-forest-950 text-white sticky top-0 z-30 shadow-md border-b border-forest-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[4rem] py-2 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center space-x-3 min-w-0">
+                <div class="w-10 h-10 shrink-0 rounded-xl bg-gradient-to-br from-emerald-400 to-forest-600 flex items-center justify-center shadow-inner">
+                    <i class="fa-solid fa-leaf text-forest-950 text-lg"></i>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 min-w-0">
+                    <span class="font-serif text-xl font-bold tracking-tight text-white">WildLens</span>
+                    <span class="hidden sm:inline-block text-xs uppercase tracking-widest text-emerald-300 bg-forest-900 px-2.5 py-0.5 rounded-full border border-forest-700 whitespace-nowrap">Flora & Fauna AI</span>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-2 sm:space-x-3">
+                <!-- Wallpaper / Backdrop Selector -->
+                <div class="flex items-center bg-forest-900/90 border border-forest-700 rounded-xl px-2.5 py-1.5 space-x-2" title="Switch Nature Wallpaper">
+                    <i class="fa-solid fa-image text-emerald-400 text-xs"></i>
+                    <label for="wallpaper-select" class="sr-only">Wallpaper Theme</label>
+                    <select id="wallpaper-select" onchange="setWallpaperTheme(this.value)" class="bg-transparent text-xs font-medium text-emerald-100 focus:outline-none cursor-pointer">
+                        <option value="default" class="bg-forest-950 text-white">Field Paper</option>
+                        <option value="theme-canopy" class="bg-forest-950 text-white">Emerald Canopy</option>
+                        <option value="theme-redwood" class="bg-forest-950 text-white">Misty Redwood</option>
+                        <option value="theme-savanna" class="bg-forest-950 text-white">Golden Savanna</option>
+                        <option value="theme-alpine" class="bg-forest-950 text-white">Alpine Dusk</option>
+                    </select>
+                </div>
+
+                <button id="btn-open-history" type="button" class="flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-forest-800 hover:bg-forest-700 text-emerald-100 text-sm font-medium transition border border-forest-700">
+                    <i class="fa-solid fa-book-open text-emerald-400"></i>
+                    <span>Field Log</span>
+                    <span id="history-count" class="bg-emerald-500 text-forest-950 text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col space-y-2 pointer-events-none"></div>
+
+    <!-- Main Content Grid -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+            <!-- Left Column: Input Capture Panel (5 cols on lg) -->
+            <section class="lg:col-span-5 bg-white/95 backdrop-blur-sm rounded-3xl shadow-sm border border-forest-100 overflow-hidden">
+                <!-- Mode Tabs -->
+                <div class="grid grid-cols-3 bg-forest-50 p-1.5 border-b border-forest-100 gap-1">
+                    <button type="button" onclick="switchTab('upload')" id="tab-upload" class="tab-btn active flex items-center justify-center space-x-2 py-2.5 px-2 rounded-2xl text-sm font-semibold bg-white text-forest-900 shadow-sm transition">
+                        <i class="fa-solid fa-cloud-arrow-up text-forest-600"></i>
+                        <span>Upload</span>
+                    </button>
+                    <button type="button" onclick="switchTab('camera')" id="tab-camera" class="tab-btn flex items-center justify-center space-x-2 py-2.5 px-2 rounded-2xl text-sm font-medium text-slate-600 hover:text-forest-800 transition">
+                        <i class="fa-solid fa-camera text-forest-600"></i>
+                        <span>Camera</span>
+                    </button>
+                    <button type="button" onclick="switchTab('describe')" id="tab-describe" class="tab-btn flex items-center justify-center space-x-2 py-2.5 px-2 rounded-2xl text-sm font-medium text-slate-600 hover:text-forest-800 transition">
+                        <i class="fa-solid fa-feather-pointed text-forest-600"></i>
+                        <span>Describe</span>
+                    </button>
+                </div>
+
+                <div class="p-5 sm:p-6">
+                    <!-- TAB 1: UPLOAD PHOTO -->
+                    <div id="panel-upload" class="tab-panel space-y-4">
+                        <div id="dropzone" class="relative border-2 border-dashed border-forest-200 hover:border-forest-500 rounded-2xl p-6 text-center transition cursor-pointer bg-forest-50/50 group">
+                            <input type="file" id="file-input" accept="image/*" class="hidden">
+                            <div id="upload-placeholder" class="space-y-3 py-6">
+                                <div class="w-14 h-14 mx-auto rounded-2xl bg-forest-100 text-forest-700 flex items-center justify-center group-hover:scale-105 transition">
+                                    <i class="fa-solid fa-image text-2xl"></i>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-semibold text-forest-950">Drop a photo of an animal, tree, or plant</p>
+                                    <p class="text-xs text-slate-500 mt-1">Supports JPG, PNG, WEBP up to 10MB</p>
+                                </div>
+                                <span class="inline-block text-xs font-medium text-forest-700 bg-white px-3 py-1.5 rounded-full border border-forest-200 shadow-sm">
+                                    Browse Files
+                                </span>
+                            </div>
+
+                            <!-- Image Preview Container -->
+                            <div id="preview-wrapper" class="hidden flex-col items-center space-y-3">
+                                <div class="relative w-full">
+                                    <img id="image-preview" src="" alt="Specimen preview" class="max-h-72 w-full object-contain rounded-xl bg-slate-900/5 mx-auto">
+                                </div>
+                                <button type="button" onclick="clearImage(event)" class="inline-flex items-center space-x-1.5 bg-slate-800 hover:bg-red-600 text-white text-xs font-medium px-3.5 py-2 rounded-xl shadow transition">
+                                    <i class="fa-solid fa-xmark"></i>
+                                    <span>Remove Photo</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="upload-context" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Field Notes (Optional)</label>
+                            <input type="text" id="upload-context" placeholder="e.g., Oak tree in coastal Florida, backyard bird..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-forest-500 focus:border-transparent">
+                        </div>
+
+                        <button type="button" id="btn-identify-image" onclick="identifyFromImage()" class="w-full py-3.5 px-6 rounded-2xl bg-forest-700 hover:bg-forest-800 active:scale-[0.99] text-white font-semibold text-sm shadow-md shadow-forest-900/10 flex items-center justify-center space-x-2 transition disabled:opacity-50 disabled:cursor-not-allowed">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span>Identify Species</span>
+                        </button>
+                    </div>
+
+                    <!-- TAB 2: LIVE WEBCAM / NATIVE CAMERA -->
+                    <div id="panel-camera" class="tab-panel hidden space-y-4">
+                        <div class="relative rounded-2xl overflow-hidden bg-slate-900 aspect-[4/3] flex items-center justify-center border border-slate-800">
+                            <video id="webcam-video" autoplay playsinline muted class="w-full h-full object-cover hidden"></video>
+                            <canvas id="webcam-canvas" class="hidden"></canvas>
+                            <input type="file" id="native-camera-input" accept="image/*" capture="environment" class="hidden">
+
+                            <div id="camera-placeholder" class="text-center p-5 space-y-3">
+                                <div class="w-12 h-12 mx-auto rounded-full bg-slate-800 text-emerald-400 flex items-center justify-center">
+                                    <i class="fa-solid fa-video text-lg"></i>
+                                </div>
+                                <p id="camera-status-text" class="text-sm text-slate-300 max-w-xs mx-auto leading-relaxed">
+                                    Start live camera preview or open your device's native camera app.
+                                </p>
+                                <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+                                    <button type="button" onclick="startCamera()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-forest-950 font-semibold text-xs sm:text-sm transition">
+                                        <i class="fa-solid fa-video mr-1.5"></i>Live Camera
+                                    </button>
+                                    <button type="button" onclick="document.getElementById('native-camera-input').click()" class="px-4 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-semibold text-xs sm:text-sm transition border border-slate-600">
+                                        <i class="fa-solid fa-camera mr-1.5"></i>Device Camera
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="camera-controls" class="hidden flex items-center space-x-2">
+                            <button type="button" onclick="flipCamera()" title="Switch Camera" class="p-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                                <i class="fa-solid fa-camera-rotate"></i>
+                            </button>
+                            <button type="button" onclick="captureAndIdentify()" class="flex-1 py-3.5 px-5 rounded-2xl bg-forest-700 hover:bg-forest-800 text-white font-semibold text-sm shadow-md flex items-center justify-center space-x-2 transition">
+                                <i class="fa-solid fa-camera"></i>
+                                <span>Snap & Identify</span>
+                            </button>
+                            <button type="button" onclick="stopCamera()" title="Stop Camera" class="p-3.5 rounded-2xl bg-red-50 hover:bg-red-100 text-red-600 transition">
+                                <i class="fa-solid fa-stop"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: DESCRIBE SPECIMEN -->
+                    <div id="panel-describe" class="tab-panel hidden space-y-4">
+                        <div>
+                            <label for="describe-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Describe the Animal, Tree, or Plant</label>
+                            <textarea id="describe-input" rows="4" placeholder="Example: Tall evergreen tree with long bundles of 3 needles, flaky reddish-brown bark, and large woody cones in North Florida..." class="w-full p-3.5 rounded-2xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-forest-500 focus:border-transparent resize-none"></textarea>
+                        </div>
+
+                        <button type="button" onclick="identifyFromDescription()" class="w-full py-3.5 px-6 rounded-2xl bg-forest-700 hover:bg-forest-800 active:scale-[0.99] text-white font-semibold text-sm shadow-md shadow-forest-900/10 flex items-center justify-center space-x-2 transition">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <span>Search Species</span>
+                        </button>
+                    </div>
+
+                    <!-- Quick Sample Prompts -->
+                    <div class="mt-6 pt-5 border-t border-slate-100">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Try a Field Example</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <button type="button" onclick="runSamplePrompt('Large coastal oak tree with wide spreading gnarled branches, leathery dark green oval leaves, and Spanish moss hanging from limbs in Florida')" class="text-left p-3 rounded-xl bg-forest-50 hover:bg-forest-100 border border-forest-100 transition flex items-start space-x-2.5">
+                                <span class="text-lg leading-none mt-0.5 shrink-0">🌳</span>
+                                <span class="min-w-0">
+                                    <span class="block text-xs font-semibold text-forest-900 leading-snug">Coastal Live Oak</span>
+                                    <span class="block text-[11px] text-slate-500 leading-snug mt-0.5">Spreading tree & moss</span>
+                                </span>
+                            </button>
+                            <button type="button" onclick="runSamplePrompt('Climbing woody vine or low shrub with compound leaves made of three almond-shaped leaflets, reddish tint in spring, and white berries')" class="text-left p-3 rounded-xl bg-forest-50 hover:bg-forest-100 border border-forest-100 transition flex items-start space-x-2.5">
+                                <span class="text-lg leading-none mt-0.5 shrink-0">🌿</span>
+                                <span class="min-w-0">
+                                    <span class="block text-xs font-semibold text-forest-900 leading-snug">3-Leaflet Vine</span>
+                                    <span class="block text-[11px] text-slate-500 leading-snug mt-0.5">Check toxicity & traits</span>
+                                </span>
+                            </button>
+                            <button type="button" onclick="runSamplePrompt('Medium-sized rust-red wild canine with a white-tipped bushy tail and black-socked legs spotted at dusk near a meadow')" class="text-left p-3 rounded-xl bg-forest-50 hover:bg-forest-100 border border-forest-100 transition flex items-start space-x-2.5">
+                                <span class="text-lg leading-none mt-0.5 shrink-0">🦊</span>
+                                <span class="min-w-0">
+                                    <span class="block text-xs font-semibold text-forest-900 leading-snug">Rust-Red Canine</span>
+                                    <span class="block text-[11px] text-slate-500 leading-snug mt-0.5">White-tipped bushy tail</span>
+                                </span>
+                            </button>
+                            <button type="butt
